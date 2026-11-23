@@ -9,7 +9,9 @@ Open interactive Bash in a container by name or ID, or resolve it from Compose.
 The file defaults to ./docker-compose.yml. Bash must exist in the container.
 Use -u/--user to select the container user; otherwise use the container default.
 -p selects ./docker-compose.<name>.yml, not a Compose project name.
-Compose mode requires exactly one running container. Do not combine -f or -p with a container.
+With multiple running Compose containers, de selects the app service.
+Exactly one app container must be running in that case.
+Do not combine -f or -p with a container.
 Examples:
   de
   de -p dev
@@ -93,8 +95,14 @@ if [[ -z "$running" ]]; then
   exit 1
 fi
 mapfile -t containers <<< "$running"
-if [[ ${#containers[@]} -ne 1 ]]; then
-  printf 'Expected exactly one running Compose container; found %s.\n' "${#containers[@]}" >&2
-  exit 2
+if [[ ${#containers[@]} -gt 1 ]]; then
+  app=$(docker compose -f "$file" ps -q --status running app)
+  if [[ -z "$app" || "$app" == *$'\n'* ]]; then
+    printf 'Expected exactly one running app container. Specify a container name or ID instead.\n' >&2
+    exit 2
+  fi
+  container="$app"
+else
+  container="${containers[0]}"
 fi
-exec docker exec -it "${user_options[@]}" "${containers[0]}" bash
+exec docker exec -it "${user_options[@]}" "$container" bash
