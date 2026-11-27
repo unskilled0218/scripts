@@ -14,8 +14,8 @@ EOF
 SERVER="truenas.lan"
 
 EXPORTS=(
-  "/mnt/backup/sync"
-  "/mnt/backup/Music"
+  "/mnt/backup/my/sync"
+  "/mnt/backup/my/Music"
   "/mnt/backup/torrent"
 )
 
