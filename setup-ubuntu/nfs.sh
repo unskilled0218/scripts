@@ -14,19 +14,15 @@ EOF
 SERVER="truenas.lan"
 
 EXPORTS=(
-  "/mnt/backup/my/sync"
-  "/mnt/backup/my/Music"
-  "/mnt/backup/theatre"
+  "/mnt/backup/sync"
+  "/mnt/backup/Music"
   "/mnt/backup/torrent"
-  "/mnt/backup/my/wallpaper"
 )
 
 MOUNTPOINTS=(
   "/home/think/backup/sync"
   "/home/think/Music"
-  "/home/think/backup/theatre"
   "/home/think/backup/torrent"
-  "/home/think/backup/wallpaper"
 )
 
 if ((${#EXPORTS[@]} != ${#MOUNTPOINTS[@]})); then
