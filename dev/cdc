@@ -54,7 +54,7 @@ fi
 curl --fail --silent --show-error --connect-timeout 10 --max-time 60 \
   "${headers[@]}" \
   --output "$temporary" \
-  'https://git.lan/dev/dev-docker/raw/branch/main/compose/docker-compose.yml'
+  'https://git.l.an/dev/dev-docker/raw/branch/main/compose/docker-compose.yml'
 if [[ ! -s "$temporary" ]]; then
   printf 'The template download was empty.\n' >&2
   exit 1

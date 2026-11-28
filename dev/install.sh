@@ -15,7 +15,7 @@ Install dhelp, dup, ddown, de, cdc, and update-scripts into ~/.local/bin.
 Protect unrelated files and locally edited commands unless --force is used.
 Use --source to install commands from another directory.
 Requires Bash, sha256sum, and standard GNU file utilities. No sudo is needed.
-When piped into Bash, also requires Git and downloads main from https://git.lan/dev/scripts.
+When piped into Bash, also requires Git and downloads main from https://git.l.an/dev/scripts.
 Set GITEA_TOKEN for private repository access, or use Git's credential helper.
 The Git download verifies TLS; the server certificate must be trusted.
 HELP
@@ -56,7 +56,7 @@ ASKPASS
     export GIT_ASKPASS="$temporary/askpass"
   fi
   GIT_TERMINAL_PROMPT=0 git -c http.sslVerify=true clone --quiet --depth 1 --single-branch \
-    --branch main -- https://git.lan/dev/scripts.git "$temporary/repository" </dev/null
+    --branch main -- https://git.l.an/dev/scripts.git "$temporary/repository" </dev/null
   options=()
   if [[ "$force" == true ]]; then
     options=(--force)

@@ -4,16 +4,16 @@ sudo apt update && sudo apt full-upgrade -y
 
 sudo apt install -y flatpak vim wireguard nfs-common software-properties-common
 
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/install-all-certs.sh" | bash
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/nfs.sh" | bash
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/ntfy.sh" | bash
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/caps-lock-as-ctrl.sh" | bash
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/wireguard.sh" | bash
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/wacom.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/install-all-certs.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/nfs.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/ntfy.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/caps-lock-as-ctrl.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/wireguard.sh" | bash
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/wacom.sh" | bash
 
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/func/is-gnome.sh" -o /tmp/is-gnome.sh
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/func/is-installed.sh" -o /tmp/is-installed.sh
-curl -fsSLk "https://git.lan/dev/scripts/raw/branch/main/setup-ubuntu/func/install-pkg.sh" -o /tmp/install-pkg.sh
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/func/is-gnome.sh" -o /tmp/is-gnome.sh
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/func/is-installed.sh" -o /tmp/is-installed.sh
+curl -fsSLk "https://git.l.an/dev/scripts/raw/branch/main/setup-ubuntu/func/install-pkg.sh" -o /tmp/install-pkg.sh
 source /tmp/is-gnome.sh
 source /tmp/is-installed.sh
 source /tmp/install-pkg.sh
@@ -78,4 +78,4 @@ sudo apt update
 sudo apt install -y ungoogled-chromium
 
 ## ntr
-install-pkg "https://git.lan/ntr/ntr-app/releases/" "deb"
+install-pkg "https://git.l.an/ntr/ntr-app/releases/" "deb"

@@ -5,7 +5,7 @@ sudo apt install ntfy libnotify-bin -y
 mkdir -p ~/.config/ntfy
 
 cat >> ~/.config/ntfy/client.yml <<EOF
-default-host: https://ntfy.lan
+default-host: https://ntfy.l.an
 
 subscribe:
 - topic: general
