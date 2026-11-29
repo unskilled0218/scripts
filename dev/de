@@ -6,7 +6,8 @@ usage() {
 Usage: de [-f file | -p name] [-u user]
        de [-u user] <container>
 Open interactive Bash in a container by name or ID, or resolve it from Compose.
-The file defaults to ./docker-compose.yml. Bash must exist in the container.
+Use ./docker-compose.dev.yml if present, otherwise ./docker-compose.yml.
+Bash must exist in the container.
 Use -u/--user to select the container user; otherwise use the container default.
 -p selects ./docker-compose.<name>.yml, not a Compose project name.
 With multiple running Compose containers, de selects the app service.
@@ -84,6 +85,9 @@ if ! command -v docker >/dev/null 2>&1; then
 fi
 if [[ -n "$container" ]]; then
   exec docker exec -it "${user_options[@]}" "$container" bash
+fi
+if [[ "$file_set" == false && -f ./docker-compose.dev.yml ]]; then
+  file='./docker-compose.dev.yml'
 fi
 if [[ ! -f "$file" ]]; then
   printf 'Compose file not found: %s\n' "$file" >&2

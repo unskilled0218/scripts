@@ -5,7 +5,8 @@ usage() {
   cat <<'HELP'
 Usage: ddown [-f file | -p name] [arguments...]
 Run docker compose -f <file> down with any remaining arguments.
-The file defaults to ./docker-compose.yml. Use -f/--file or -p before down arguments.
+Use ./docker-compose.dev.yml if present, otherwise ./docker-compose.yml.
+Use -f/--file or -p before down arguments to override the default.
 -p selects ./docker-compose.<name>.yml, not a Compose project name.
 Example: ddown -f ./docker-compose.yml --remove-orphans
 Example: ddown -p dev
@@ -48,6 +49,9 @@ while [[ $# -gt 0 ]]; do
     *) break ;;
   esac
 done
+if [[ "$file_set" == false && -f ./docker-compose.dev.yml ]]; then
+  file='./docker-compose.dev.yml'
+fi
 if [[ ! -f "$file" ]]; then
   printf 'Compose file not found: %s\n' "$file" >&2
   exit 1
