@@ -13,6 +13,7 @@ Docker shortcuts (requires Docker with the Compose plugin):
   ddown [-f file | -p name] [arguments...] Stop and remove Compose services.
   de [-f file | -p name] [-u user]         Open interactive Bash in the Compose container.
   de [-u user] <container>       Open interactive Bash by container name or ID.
+  darm64                         Enable linux/arm64 if the Buildx builder lacks it.
   cdc [--force] [destination]    Copy the Compose template from Gitea main.
   update-scripts [--force]       Update all installed shortcuts from Gitea main.
 

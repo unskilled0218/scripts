@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -gt 0 ]]; then
+  case "$1" in
+    -h|--help)
+      printf 'Usage: darm64\nInstall amd64 and arm64 binfmt handlers if the Buildx builder lacks linux/arm64.\n'
+      exit 0 ;;
+    *) printf 'Usage: darm64\n' >&2; exit 2 ;;
+  esac
+fi
+
+# Bootstrap first so a stopped builder can report its supported platforms.
+builder=$(docker buildx inspect --bootstrap)
+platforms=$(sed -n 's/^[[:space:]]*Platforms:[[:space:]]*//p' <<< "$builder")
+if [[ -z "$platforms" ]]; then
+  printf 'Buildx did not report any platforms.\n' >&2
+  exit 1
+fi
+if grep -Eq '(^|[[:space:],])linux/arm64(/[^[:space:],*]+)?\*?([[:space:],]|$)' <<< "$platforms"; then
+  printf 'linux/arm64 is already available.\n'
+  exit 0
+fi
+
+docker run --privileged --rm tonistiigi/binfmt --install amd64,arm64
+exec docker buildx inspect --bootstrap
